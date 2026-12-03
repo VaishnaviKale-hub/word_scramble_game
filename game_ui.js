@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const displayResult = function (result) {
+const displayResult = (result) => {
   const text = result ? "CORRECT!" : "Wrong! Try Again";
   const fontSize = 24;
   const textWidth = r.MeasureText(text, fontSize);
@@ -10,7 +10,7 @@ const displayResult = function (result) {
   r.DrawText(text, x, 298, fontSize, resultColor);
 };
 
-const drawUI = function (game) {
+const drawUI = (game) => {
   const { scrambledWord, userInput, result, attempts } = game;
 
   const scrambledWidth = r.MeasureText(scrambledWord, 30);

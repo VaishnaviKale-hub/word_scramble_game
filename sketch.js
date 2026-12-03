@@ -2,7 +2,7 @@ const r = require("raylib");
 const u = require("./game_ui");
 const w = require("./word_collection");
 
-const setup = function () {
+const setup = () => {
   const screen = {
     width: 800,
     height: 500,
@@ -32,22 +32,17 @@ const setup = function () {
   return { screen, words, game, shuffle };
 };
 
-const shuffle = function (...words) {
-
+const shuffle = (...words) => {
   for (let i = words.length - 1; i > 0; i--) {
-
     const randomPos = Math.floor(Math.random() * (i + 1));
 
-    [words[i], words[randomPos]] =
-      [words[randomPos], words[i]];
+    [words[i], words[randomPos]] = [words[randomPos], words[i]];
   }
 
   return words;
-
 };
 
-const getRandomWord = function (words, { shuffledWords, currentIndex }) {
-
+const getRandomWord = (words, { shuffledWords, currentIndex }) => {
   if (currentIndex >= shuffledWords.length) {
     shuffledWords = shuffle(...words);
     currentIndex = 0;
@@ -56,25 +51,25 @@ const getRandomWord = function (words, { shuffledWords, currentIndex }) {
   return shuffledWords[currentIndex++].toUpperCase();
 };
 
-const scrambleTheWord = function (word) {
+const scrambleTheWord = (word) => {
   const letters = shuffle(...word.split(""));
   const scrambledWord = "".concat(...letters);
 
-  return scrambledWord != word ? scrambledWord : scrambleTheWord(word);
-
+  return scrambledWord !== word ? scrambledWord : scrambleTheWord(word);
 };
 
-const isAnswerCorrect = function (game) {
+const isAnswerCorrect = (game) => {
   const { word, userInput } = game;
+
   return word === userInput.toUpperCase();
 };
 
-const resetAnswer = function (game) {
+const resetAnswer = (game) => {
   game.result = null;
   game.userInput = "";
 };
 
-const readUserInput = function (game) {
+const readUserInput = (game) => {
   let char = r.GetCharPressed();
 
   while (char !== 0) {
@@ -83,9 +78,8 @@ const readUserInput = function (game) {
   }
 };
 
-const handleEnter = function (game) {
+const handleEnter = (game) => {
   if (!game.result) {
-
     if (game.userInput.length > 0) {
       game.attempts++;
     }
@@ -93,18 +87,19 @@ const handleEnter = function (game) {
   game.result = isAnswerCorrect(game);
 };
 
-const shouldMoveToNextWord = function (game) {
+const shouldMoveToNextWord = (game) => {
   return r.IsKeyPressed(r.KEY_RIGHT) && game.result === true;
 };
 
-const moveToNextWord = function (game, words, shuffle) {
+const moveToNextWord = (game, words, shuffle) => {
   game.word = getRandomWord(words, shuffle);
   game.scrambledWord = scrambleTheWord(game.word);
   game.attempts = 0;
+
   resetAnswer(game);
 };
 
-const handleKeyboardInput = function (game, words, shuffle) {
+const handleKeyboardInput = (game, words, shuffle) => {
   if (r.IsKeyPressed(r.KEY_ENTER)) {
     handleEnter(game);
     return;
@@ -130,11 +125,11 @@ const handleKeyboardInput = function (game, words, shuffle) {
   }
 };
 
-const update = function (game, words, shuffle) {
+const update = (game, words, shuffle) => {
   handleKeyboardInput(game, words, shuffle);
 };
 
-const draw = function (world) {
+const draw = (world) => {
   const background = { r: 0, g: 150, b: 75, a: 255 };
 
   r.BeginDrawing();
@@ -143,14 +138,13 @@ const draw = function (world) {
   u.drawUI(world.game);
 
   r.EndDrawing();
-
 };
 
-const running = function () {
+const running = () => {
   return !r.WindowShouldClose();
 };
 
-const teardown = function () {
+const teardown = () => {
   r.CloseWindow();
 };
 
@@ -161,4 +155,3 @@ module.exports = {
   draw,
   teardown,
 };
-
